@@ -41,6 +41,17 @@ Raw ideas:
   explore the `tool_options`/`respect_patch_floor` config mechanics. Only
   worth building if the upstream issue lands — until then the
   `.buildflow.yml` skip + the pin guard hold this repo.
+- **Fleet one-pager on toolchain pins**: the real mechanism story
+  (normalize policy vs remediation pins) in one owner-taste document.
+- **check_scripts fleet ledger**: which repos carry which guards — probably
+  a table in the SKILLS buildflow skill, not per-repo docs.
+- **Guard floor ↔ SECURITY.md single-source**: mechanical sync between the
+  guard's required floor and SECURITY.md vs documented convention
+  (documentation probably wins).
+- **Guard-script portability**: `check-toolchain-pin.sh` assumes a root
+  go.mod; multi-module repos need a per-module story before adoption there.
+- **docs-gates upstream nits**: the "directives already canonical" plan
+  message that can precede a strip (fold into the BuildFlow#144 thread).
 
 ## Open questions
 
