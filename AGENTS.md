@@ -40,13 +40,12 @@ green as of 2026-12-09 — the known surviving warnings are the
 go-structure-linter `internal/` suggestion (declined non-fix, single-
 package lib), branching-flow "swap hazard" branding hints on the
 identifier-typed helpers, and the golangci-lint-auto-configure gohumanize
-recommendation (deliberate non-fix: gohumanize is a module plugin absent
-from stock golangci-lint v2.15.0, and the trigger here is an INDIRECT
-dustin/go-humanize require via modernc.org/sqlite → libc — this package
-has no humanize-able formatting surface; upstream candidate: the SDK's
-go.mod scanner counts indirect requires, detector.go processGoModLine).
-Read the summary, not just the exit code.
-`reports/` is buildflow's artifact dir — gitignored, never commit it.
+recommendation (deliberate non-fix: module plugin, absent from stock
+golangci-lint v2.15.0; the trigger is an INDIRECT dustin/go-humanize
+require via modernc.org/sqlite, not our code — the SDK's go.mod scanner
+counts indirect requires, upstream candidate). Read the summary, not just
+the exit code. `reports/` is buildflow's artifact dir — gitignored, never
+commit it.
 
 Go lint without buildflow: `golangci-lint run ./...` (CONTRIBUTING.md), but
 prefer `buildflow -s golangci-lint` for the verify step and cache isolation.
@@ -187,13 +186,12 @@ review `git diff --cached` on the headline files; after tagging: verify the
 TAGGED tree (`git show <tag>:go.mod` contains the pin), never the working
 tree. Guard the tag+push behind an assertion chain if go.mod is the headline.
 
-Standing pin guard (2026-12-09): the strip happened AGAIN, silently, in
-commit 0bf2914 (2026-11-22) and lived 17 days — the release-time guard can't
-catch strips between releases. `check-script-toolchain-pin` now fails the
-gate whenever go.mod loses the pin or drops below go1.27.4. The actor is
-still unidentified (out-of-band `go get`-class commands, per the 2026-11-22
-root-cause analysis; minor-form `go get go@<minor>` removes `toolchain`
-directives outright — see the go-ecosystem-upgrade skill).
+Standing pin guard (2026-12-09): the strip happened AGAIN in 0bf2914
+(2026-11-22) and lived 17 days — release-time checks can't catch strips
+between releases. `check-script-toolchain-pin` now fails the gate when
+go.mod loses the pin or drops below go1.27.4. The actor is still unknown
+(out-of-band `go get`-class commands; minor-form `go get go@<minor>`
+removes `toolchain` directives — see the go-ecosystem-upgrade skill).
 
 ## Repo quirks
 

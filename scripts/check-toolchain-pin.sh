@@ -16,13 +16,13 @@ required="1.27.4"
 pin="$(sed -n 's/^toolchain go\([0-9][0-9.]*\)$/\1/p' go.mod)"
 
 if [[ -z "$pin" ]]; then
-  echo "FAIL: go.mod carries no toolchain pin. GO-2026-6859 remediation needs go>=${required} (SECURITY.md). Re-pin with: go mod edit -toolchain=go${required}" >&2
-  exit 1
+	echo "FAIL: go.mod carries no toolchain pin. GO-2026-6859 remediation needs go>=${required} (SECURITY.md). Re-pin with: go mod edit -toolchain=go${required}" >&2
+	exit 1
 fi
 
 if [[ "$(printf '%s\n' "$required" "$pin" | sort -V | head -n1)" == "$required" ]]; then
-  echo "OK: toolchain pin go${pin} (floor go${required})"
-  exit 0
+	echo "OK: toolchain pin go${pin} (floor go${required})"
+	exit 0
 fi
 
 echo "FAIL: toolchain pin go${pin} is below the required go${required} floor (GO-2026-6859 remediation, SECURITY.md). Re-pin with: go mod edit -toolchain=go${required}" >&2

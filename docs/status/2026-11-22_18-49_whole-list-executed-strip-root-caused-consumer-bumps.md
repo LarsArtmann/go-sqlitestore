@@ -174,10 +174,10 @@ future), and anything inside concurrent sessions' uncommitted trees.
 4. **Add a mutation-verified BuildFlow regression test**: updateSingleModule **→ routed to TODO_LIST row 1 (repo: BuildFlow)**
    NEVER strips a `toolchain` directive on a pinned module — turns the
    docstring fix into an enforced contract. (High, 30min)
-5. ~~**Encode the `go get go@minor` trap in the go-ecosystem-upgrade skill** (it~~ done at `6119883`
+5. ~~**Encode the `go get go@minor` trap in the go-ecosystem-upgrade skill** (it~~ done 2026-12-09 — trap encoded in the SKILLS repo (go-ecosystem-upgrade commit 6119883)
    ~~teaches `go mod edit` but never states WHY minor-form go@ is forbidden).~~
    ~~(High fleet value, 10min)~~
-6. ~~**Same trap note into the go-release skill's pre-tag checklist** with a~~ done at `228c78a`
+6. ~~**Same trap note into the go-release skill's pre-tag checklist** with a~~ done 2026-12-09 — trap note in the SKILLS repo (go-release commit 228c78a)
    ~~pointer to the incident. (Med, 5min)~~
 7. **Split BuildFlow tools/gomod/update_1.go** — it sits at exactly 350/350 **→ routed to TODO_LIST row 4 (repo: BuildFlow; verified still 350/350 2026-12-09)**
    after my comment; next addition trips the audit. (Med, 20min)

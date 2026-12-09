@@ -67,32 +67,32 @@ primitives.
 
 ## b) PARTIALLY DONE
 
-1. **GOEXPERIMENT=jsonv2 removal** — user ruled the flag unneeded in Go
-   1.27. Grep located all 3 references (`README.md:87`, `AGENTS.md:20`,
-   `AGENTS.md:140`); fix NOT applied (interrupted by this status request).
-   Supporting evidence already gathered: cache-busted `go test -count=1`
-   green without the flag; the freshly auto-configured `.golangci.yml`
-   omits `goexperiment.jsonv2` from build-tags where BuildFlow's older
-   config keeps it. Remaining: 3 small edits + gate re-run. Effort: S.
-2. **This status report's HARVEST** — §f items below are annotated with
-   routing status; TODO_LIST/ROADMAP update rides with this report's
-   commit (same session). Effort: S.
+1. ~~**GOEXPERIMENT=jsonv2 removal** — user ruled the flag unneeded in Go~~ done — 2026-11-22 (v0.1.2 session §a-1)
+   ~~1.27. Grep located all 3 references (`README.md:87`, `AGENTS.md:20`,~~
+   ~~`AGENTS.md:140`); fix NOT applied (interrupted by this status request).~~
+   ~~Supporting evidence already gathered: cache-busted `go test -count=1`~~
+   ~~green without the flag; the freshly auto-configured `.golangci.yml`~~
+   ~~omits `goexperiment.jsonv2` from build-tags where BuildFlow's older~~
+   ~~config keeps it. Remaining: 3 small edits + gate re-run. Effort: S.~~
+2. ~~**This status report's HARVEST** — §f items below are annotated with~~ done — 2026-12-09 (this annotate pass)
+   ~~routing status; TODO_LIST/ROADMAP update rides with this report's~~
+   ~~commit (same session). Effort: S.~~
 
 ## c) NOT STARTED
 
-1. Go 1.27.4 toolchain bump — BLOCKED on release (GO-2026-6859 fixed in
-   1.27.4). Wanted; TODO_LIST row exists.
-2. CI beyond dependabot — ROADMAP raw idea; no decision yet.
-3. Benchmark suite pinning pool-size/idle-cap/busy-timeout folklore —
+1. ~~Go 1.27.4 toolchain bump — BLOCKED on release (GO-2026-6859 fixed in~~ done — 2026-11-22 — pinned in go.mod (v0.1.2)
+   ~~1.27.4). Wanted; TODO_LIST row exists.~~
+2. CI beyond dependabot — ROADMAP raw idea; no decision yet. **→ routed to ROADMAP Theme 2**
+3. Benchmark suite pinning pool-size/idle-cap/busy-timeout folklore — **→ routed to ROADMAP Theme 1**
    ROADMAP; not started by design (numbers are reasoned, not measured).
-4. VACUUM / incremental-vacuum helper, backup/snapshot helper — ROADMAP,
+4. VACUUM / incremental-vacuum helper, backup/snapshot helper — ROADMAP, **→ routed to ROADMAP Theme 2**
    demand-gated on consumers; no demand signal collected yet.
-5. v1.0 stability commitment — ROADMAP; waiting for consumer usage to
+5. v1.0 stability commitment — ROADMAP; waiting for consumer usage to **→ routed to ROADMAP Theme 1**
    settle.
-6. Read-only DSN mode — ROADMAP open question; not investigated.
-7. CONTRIBUTING.md refresh (name buildflow as canonical gate) — known
-   stale-ish, untouched this session.
-8. SECURITY.md freshness review — never read this session.
+6. Read-only DSN mode — ROADMAP open question; not investigated. **→ routed to ROADMAP Open questions**
+7. ~~CONTRIBUTING.md refresh (name buildflow as canonical gate) — known~~ done — 2026-11-22 (verified 2026-12-09, CONTRIBUTING.md:17)
+   ~~stale-ish, untouched this session.~~
+8. ~~SECURITY.md freshness review — never read this session.~~ done — 2026-11-22 (v0.1.2 session §a-1)
 
 ## d) TOTALLY FUCKED UP
 
@@ -152,50 +152,50 @@ primitives.
 Routing status: [T] = TODO_LIST (this session), [R] = already in ROADMAP,
 [D] = done by another row.
 
-1. [T] Remove `GOEXPERIMENT=jsonv2` from README.md:87, AGENTS.md:20,140;
-   re-run buildflow. — High / S / Documentation
-2. [T] Update AGENTS.md docs-set paragraph: docs/status/ corpus now
-   exists (decision from §g). — Medium / S / Documentation
-3. [T] CONTRIBUTING.md: name buildflow as the canonical gate, drop
-   hand-run lint instructions, fix test command. — Medium / S /
-   Documentation
-4. [T] Read govulncheck's full 12-finding list; confirm they reduce to
-   GO-2026-6859 (stdlib) or route each. — Medium / S / Quality
-5. [T] SECURITY.md freshness check (never reviewed this session). —
-   Low / S / Quality
-6. [R] Bump Go toolchain to 1.27.4 when released. — Medium / S / Quality
-   (also TODO_LIST, BLOCKED)
-7. [R] CI workflow beyond dependabot (buildflow gate in CI). — Medium /
+1. ~~[T] Remove `GOEXPERIMENT=jsonv2` from README.md:87, AGENTS.md:20,140;~~ done — 2026-11-22 (v0.1.2 session §a-1); verified 2026-12-09 — no flag instructions remain
+   ~~re-run buildflow. — High / S / Documentation~~
+2. ~~[T] Update AGENTS.md docs-set paragraph: docs/status/ corpus now~~ done — 2026-11-22; extended 2026-12-09 (standing-corpus decision)
+   ~~exists (decision from §g). — Medium / S / Documentation~~
+3. ~~[T] CONTRIBUTING.md: name buildflow as the canonical gate, drop~~ done — 2026-11-22 (verified 2026-12-09, CONTRIBUTING.md:17)
+   ~~hand-run lint instructions, fix test command. — Medium / S /~~
+   ~~Documentation~~
+4. ~~[T] Read govulncheck's full 12-finding list; confirm they reduce to~~ done — single vuln (GO-2026-6859, 12 rendered lines) confirmed 2026-11-22; 0 findings since 2026-12-09 (system go1.27.4)
+   ~~GO-2026-6859 (stdlib) or route each. — Medium / S / Quality~~
+5. ~~[T] SECURITY.md freshness check (never reviewed this session). —~~ done — 2026-11-22 (v0.1.2 session §a-1)
+   ~~Low / S / Quality~~
+6. ~~[R] Bump Go toolchain to 1.27.4 when released. — Medium / S / Quality~~ done — 2026-11-22 — pin go1.27.4 in go.mod (v0.1.2); stripped twice since, guarded 2026-12-09
+   ~~(also TODO_LIST, BLOCKED)~~
+7. [R] CI workflow beyond dependabot (buildflow gate in CI). — Medium / **→ routed to ROADMAP Theme 2**
    M / Quality
-8. [R] Benchmark suite: pool default, idle cap, busy-timeout budget. —
+8. [R] Benchmark suite: pool default, idle cap, busy-timeout budget. — **→ routed to ROADMAP Theme 1**
    Medium / M / Quality
-9. [R] VACUUM/incremental-vacuum helper. — Low / M / Feature
+9. [R] VACUUM/incremental-vacuum helper. — Low / M / Feature **→ routed to ROADMAP Theme 2**
    (demand-gated)
-10. [R] Backup/snapshot helper. — Low / M / Feature (demand-gated)
-11. [R] v1.0 stability commitment decision. — Low / S / Documentation
-12. [R] Read-only DSN mode: answer the open question. — Low / S /
+10. [R] Backup/snapshot helper. — Low / M / Feature (demand-gated) **→ routed to ROADMAP Theme 2**
+11. [R] v1.0 stability commitment decision. — Low / S / Documentation **→ routed to ROADMAP Theme 1**
+12. [R] Read-only DSN mode: answer the open question. — Low / S / **→ routed to ROADMAP Open questions**
     Documentation
-13. [T] After harvest, verify docs-gates still green with a live corpus. —
-    High / S / Quality (rides with this report)
-14. [T] Archive flow for this report once items are resolved
-    (docs-health ANNOTATE). — Low / S / Documentation
-15. [D] Capture a coverage baseline from reports/coverage.out — better:
-    rely on buildflow test-coverage gate; no hand number. — Low / S /
-    Quality
+13. ~~[T] After harvest, verify docs-gates still green with a live corpus. —~~ done — 2026-12-09 — battery green after this harvest pass
+    ~~High / S / Quality (rides with this report)~~
+14. ~~[T] Archive flow for this report once items are resolved~~ done — 2026-12-09 — this report archived (items resolved, gates green)
+    ~~(docs-health ANNOTATE). — Low / S / Documentation~~
+15. ~~[D] Capture a coverage baseline from reports/coverage.out — better:~~ done — by decision — rely on the buildflow test-coverage gate, no hand number
+    ~~rely on buildflow test-coverage gate; no hand number. — Low / S /~~
+    ~~Quality~~
 
 ## g) Questions I cannot answer myself
 
-1. **Corpus policy:** AGENTS.md currently declares "status reports about
-   this library live in consumer repos (BuildFlow), deliberately". This
-   report creates a local `docs/status/` corpus. Keep it local going
-   forward (then I update AGENTS.md and the docs-gates battery gets a
-   standing corpus), or is this a one-off snapshot?
-2. **Toolchain bump policy for Go 1.27.4:** when it releases, bump
-   go.mod's `go` directive + toolchain pin, or leave `go 1.27` floating
-   and bump only the local toolchain? (Both keep the gate green; the
-   repo's public consumers see different minimums.)
-3. **Demand signals:** should I actively poll BuildFlow and go-cqrs-lite
-   for VACUUM/backup/read-only-DSN demand (turning ROADMAP demand-gated
-   items into real rows), or leave them dormant until a consumer asks?
+1. ~~**Corpus policy:** AGENTS.md currently declares "status reports about~~ done — answered 2026-12-09 — standing corpus (AGENTS.md docs-set)
+   ~~this library live in consumer repos (BuildFlow), deliberately". This~~
+   ~~report creates a local `docs/status/` corpus. Keep it local going~~
+   ~~forward (then I update AGENTS.md and the docs-gates battery gets a~~
+   ~~standing corpus), or is this a one-off snapshot?~~
+2. ~~**Toolchain bump policy for Go 1.27.4:** when it releases, bump~~ done — answered 2026-11-22 — pin toolchain go1.27.4, keep the go directive at 1.27 (v0.1.2 shape)
+   ~~go.mod's `go` directive + toolchain pin, or leave `go 1.27` floating~~
+   ~~and bump only the local toolchain? (Both keep the gate green; the~~
+   ~~repo's public consumers see different minimums.)~~
+3. ~~**Demand signals:** should I actively poll BuildFlow and go-cqrs-lite~~ done — answered — dormant until a consumer asks (ROADMAP demand-gated notes stand)
+   ~~for VACUUM/backup/read-only-DSN demand (turning ROADMAP demand-gated~~
+   ~~items into real rows), or leave them dormant until a consumer asks?~~
 
 — End of report. Waiting for instructions.
