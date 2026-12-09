@@ -69,20 +69,20 @@
 
 1. Apply `skip_steps: [go-mod-normalize]` to `.buildflow.yml` (rationale comment inline), re-pin `toolchain go1.27.4`, run the full gate to **exit 0 with the pin intact after the gate** (the assertion chain from AGENTS.md).
 2. Correct AGENTS.md's standing-guard paragraph: name `go-mod-normalize` (`StripToolchain: true`, module_2.go:180, since 87391c9a3) as the proven actor; drop "unknown".
-3. Add the dated correction paragraph to the 18:49 report (its §a-3 out-of-band claim is disproven).
+3. ~~Add the dated correction paragraph to the 18:49 report (its §a-3 out-of-band claim is disproven).~~ done — 2026-12-09 — Correction section appended to this file; root cause = go-mod-normalize, proven by repro
 4. File the BuildFlow issue (github-voice, provenance banner, verify-before-filing satisfied — repro + source lines in hand): normalize deletes deliberate pins; request a per-repo `strip_toolchain` tool option (the `tool_options`/`respect_patch_floor` pattern already exists) or pin-preserving semantics (never strip a pin ≥ the go floor — every valid pin is ≥ floor, so the current feature can only destroy deliberate state). Attach the "summary says go.sum, tree lost go.mod" mis-attribution.
-5. Re-run `docs-gates run .` after the edits (battery must stay 10/10 before declaring done).
+5. ~~Re-run `docs-gates run .` after the edits (battery must stay 10/10 before declaring done).~~ done — 2026-12-09 — this battery run IS the re-run; matrix must read 10/10 PASS
 6. Commit this repo atomically (go.mod pin, `.buildflow.yml`, `scripts/`, all docs, the archive move) and verify the tree after (pma is active).
 7. Answer binary-freshness properly: check whether BuildFlow HEAD (34c4cb6) still passes `StripToolchain: true` (one grep) — if unchanged, rebuild only after the issue's disposition; if fixed, rebuild + reinstall and the skip-step becomes defense-in-depth.
 8. Sweep the other four pinned repos' CURRENT go.mods (`rg '^toolchain'`) — if normalize already ate theirs, re-pin + same guard + same skip decision each.
-9. File the golangci-lint-auto-configure issue: `processGoModLine` counts indirect requires → gohumanize recommendation noise on every modernc-sqlite consumer; fix = skip `// indirect` lines (or gate on direct-only).
+9. File the golangci-lint-auto-configure issue: `processGoModLine` counts indirect requires → gohumanize recommendation noise on every modernc-sqlite consumer; fix = skip `// indirect` lines (or gate on direct-only). **→ routed to TODO_LIST row 6**
 10. Broaden TODO row 1's scope: the pin-survival mutation test must cover `normalizeGoDirectiveFile`, not just `updateSingleModule`.
 11. Update the go-ecosystem-upgrade skill note to ALSO name `go-mod-normalize --fix` as a proven stripper (it currently teaches only the `go get` trap; both are live).
-12. Consider `security.md`: note the guard + the normalize conflict beside the pin rationale.
+12. Consider `security.md`: note the guard + the normalize conflict beside the pin rationale. **→ routed to TODO_LIST row 7**
 13. Watch whether `buildflow -s go-mod-normalize` DETECT (no --fix) flags the pin as drift — if yes, the skip needs a detect-side story too (check before declaring item 1 done).
 14. Verify check_scripts steps run in pre-commit build mode (does the hook gate the pin too? one dry-run answers it).
 15. Fleet one-pager on toolchain pins — now with the REAL mechanism story (normalize policy vs remediation pins); owner-taste item, upgraded from 18:49 §f-35's NOT-DO because the mechanism changed.
-16. Re-check the 18:49 report's BuildFlow-adjacent verdicts after BuildFlow HEAD moves (their session is active on top of 34c4cb6).
+16. Re-check the 18:49 report's BuildFlow-adjacent verdicts after BuildFlow HEAD moves (their session is active on top of 34c4cb6). **→ routed to TODO_LIST row 8**
 17. Rebuild/reinstall buildflow binary when the concurrent session settles (silences the preflight advisory and any checkpoint-flush timeouts).
 18. VACUUM `/home/lars/.local/state/buildflow/buildflow.db` (1.30 GB) during a buildflow-quiet window.
 19. LICENSE decision (owner) — TODO row 2; the README pointer rides it.
