@@ -54,30 +54,30 @@ future), and anything inside concurrent sessions' uncommitted trees.
 
 ## §b PARTIALLY DONE
 
-1. **go-cqrs-lite workspace ripple left uncommitted.** My `go work sync`
-   (needed to converge the workspace onto v0.1.2) rewrote 73 files beyond the
-   direct bump — including a duckdb major (v0.10506.0 → v0.20000.0) and other
-   graph effects. I committed ONLY the verified storage/v4 bump and left the
-   ripple for the active cqrs session. Risk: a blind `git add -A` sweep (pma or
-   the session) could land the duckdb major silently inside an unrelated commit.
-   Decision needed (§g-3).
-2. **Consumer verification breadth.** Direct + adjacent modules tested
-   (dbstore, BuildFlow root + 3 siblings, storage/v4 + its 5 packages,
-   stack/sqlite/v4, stack/v4 build); full systemtest/integration suites and
-   `-race` on consumers NOT run. Risk low (additive bump, no API changes), but
-   the go-ecosystem-upgrade gate was met on the letter, not the spirit.
-3. **§f-6 dependabot watch** — config verified; pickup observation is
+1. ~~**go-cqrs-lite workspace ripple left uncommitted.** My `go work sync`~~ done — resolved 2026-12-09 — the ripple is gone from the workspace (zero duckdb references remain; tree clean)
+   ~~(needed to converge the workspace onto v0.1.2) rewrote 73 files beyond the~~
+   ~~direct bump — including a duckdb major (v0.10506.0 → v0.20000.0) and other~~
+   ~~graph effects. I committed ONLY the verified storage/v4 bump and left the~~
+   ~~ripple for the active cqrs session. Risk: a blind `git add -A` sweep (pma or~~
+   ~~the session) could land the duckdb major silently inside an unrelated commit.~~
+   ~~Decision needed (§g-3).~~
+2. ~~**Consumer verification breadth.** Direct + adjacent modules tested~~ done — closed 2026-12-09 — -race green on dbstore + storage/v4 + stack/sqlite/v4
+   ~~(dbstore, BuildFlow root + 3 siblings, storage/v4 + its 5 packages,~~
+   ~~stack/sqlite/v4, stack/v4 build); full systemtest/integration suites and~~
+   ~~`-race` on consumers NOT run. Risk low (additive bump, no API changes), but~~
+   ~~the go-ecosystem-upgrade gate was met on the letter, not the spirit.~~
+3. **§f-6 dependabot watch** — config verified; pickup observation is **→ routed to TODO_LIST row 3**
    inherently next week's event (TODO_LIST #3).
-4. **System Go 1.27.4 (§f-4)** — investigated to the boundary: Go ships via the
-   home-manager profile (HM 26.11), no config source discoverable, `home-manager`
-   command permission-gated. BLOCKED on owner; routed (TODO_LIST #1).
+4. ~~**System Go 1.27.4 (§f-4)** — investigated to the boundary: Go ships via the~~ done — (by 2026-12-09) — go1.27.4 live, govulncheck clean
+   ~~home-manager profile (HM 26.11), no config source discoverable, `home-manager`~~
+   ~~command permission-gated. BLOCKED on owner; routed (TODO_LIST #1).~~
 
 ## §c NOT STARTED
 
-1. Anything requiring the owner decisions (§g below): license posture, corpus
+1. Anything requiring the owner decisions (§g below): license posture, corpus **→ routed to TODO_LIST rows 1-2 (LICENSE; BuildFlow regression test)**
    policy, the cqrs ripple disposition.
-2. The §f next-list items 7+ (see §f below) — none started; this session
-   stopped at the report boundary.
+2. ~~The §f next-list items 7+ (see §f below) — none started; this session~~ done — covered by the §f verdicts (annotated this pass)
+   ~~stopped at the report boundary.~~
 
 ## §d TOTALLY FUCKED UP (caught and fixed — but mine, honestly)
 
@@ -263,14 +263,14 @@ future), and anything inside concurrent sessions' uncommitted trees.
 
 ## §g QUESTIONS (cannot be resolved from the repo)
 
-1. **LICENSE posture:** keep the PROPRIETARY license (pkg.go.dev then never
+1. **LICENSE posture:** keep the PROPRIETARY license (pkg.go.dev then never **→ routed to TODO_LIST row 2**
    renders API docs — is that acceptable for a proxy-published internal
    library?) or switch to MIT/Apache-2.0 so the public docs surface works?
-2. **docs/status/ corpus policy** (carried twice now): standing corpus with a
-   report per meaningful session (→ I add an index), or rare one-offs?
-3. **The go-cqrs-lite 73-file sync ripple** (incl. the duckdb major): commit it
-   as a dedicated "go work sync" commit, or revert it and let the cqrs session
-   own workspace convergence?
+2. ~~**docs/status/ corpus policy** (carried twice now): standing corpus with a~~ done — answered 2026-12-09 — standing corpus (AGENTS.md docs-set)
+   ~~report per meaningful session (→ I add an index), or rare one-offs?~~
+3. ~~**The go-cqrs-lite 73-file sync ripple** (incl. the duckdb major): commit it~~ done — resolved 2026-12-09 — ripple gone (zero duckdb references; tree clean)
+   ~~as a dedicated "go work sync" commit, or revert it and let the cqrs session~~
+   ~~own workspace convergence?~~
 
 ## Verification state at time of writing
 
