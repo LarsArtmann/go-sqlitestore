@@ -7,7 +7,8 @@
 > `go test -race -count=1 ./...` green; line refs taken after the
 > engine/dsn/write file split of the same date). Line refs re-pinned
 > 2026-11-22 after the v0.1.2 lint fixes (constants, wrapcheck rewraps)
-> shifted engine.go, write.go, and migrations.go.
+> shifted engine.go, write.go, and migrations.go. All 19 citations
+> re-verified 2026-12-09 (no code shifts since the 2026-11-22 re-pin).
 
 ## Status legend
 
