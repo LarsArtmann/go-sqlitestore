@@ -32,6 +32,10 @@ Raw ideas:
   consumer's database actually growing.
 - **Backup / snapshot helper** around SQLite's backup API for consumers
   that need point-in-time copies. Demand-gated.
+- **Citation-accuracy gate upstream (repo: docs-gates)**: a docs-gates mode
+  that re-verifies `file:line` citations resolve to their claimed target
+  (existence ≠ accuracy — FEATURES.md citations were re-pinned by hand
+  2026-11-22 and re-verified 2026-12-09).
 
 ## Open questions
 
