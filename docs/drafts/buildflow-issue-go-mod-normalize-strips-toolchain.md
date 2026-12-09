@@ -58,3 +58,7 @@ Same escape hatch as #77: the only per-repo defense against a go-mod rewrite ste
 - [ ] detect-only mode reports no drift for a pin that deliberately exceeds the installed toolchain
 
 💘 Generated with Crush
+
+---
+
+Filed as BuildFlow #144 on 2026-12-09 (body = this draft, verified landed with banner + unchecked review box intact).
