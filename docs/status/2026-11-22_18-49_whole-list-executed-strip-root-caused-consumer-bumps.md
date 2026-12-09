@@ -161,7 +161,7 @@ future), and anything inside concurrent sessions' uncommitted trees.
    cross-reference so they drift together or not at all.
 7. **Verify every count before it enters a commit message** (§d-10).
 
-## §f NEXT TASKS (ranked; owner items marked)
+## f) NEXT TASKS (ranked; owner items marked)
 
 1. **LICENSE decision** — keep PROPRIETARY (pkg.go.dev docs stay hidden; add a
    README pointer to local godoc) or switch to an OSI license so pkg.go.dev
