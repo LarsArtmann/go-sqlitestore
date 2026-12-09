@@ -163,103 +163,103 @@ future), and anything inside concurrent sessions' uncommitted trees.
 
 ## f) NEXT TASKS (ranked; owner items marked)
 
-1. **LICENSE decision** — keep PROPRIETARY (pkg.go.dev docs stay hidden; add a
+1. **LICENSE decision** — keep PROPRIETARY (pkg.go.dev docs stay hidden; add a **→ routed to TODO_LIST row 2 (LICENSE decision)**
    README pointer to local godoc) or switch to an OSI license so pkg.go.dev
    renders the API docs. (owner, High, 10min + legal call)
-2. **Disposition the go-cqrs-lite 73-file sync ripple** (incl. duckdb major) —
-   dedicated sync commit or revert; decide before a blind sweep lands it. (owner
-   or cqrs session, High, 15min)
-3. **Corpus policy for docs/status/** — standing corpus (add an index/README)
-   or rare one-offs; three reports exist. (owner, Med, 5min)
-4. **Add a mutation-verified BuildFlow regression test**: updateSingleModule
+2. ~~**Disposition the go-cqrs-lite 73-file sync ripple** (incl. duckdb major) —~~ done — resolved 2026-12-09 — go-cqrs-lite tree clean, zero duckdb references remain, storage/v4 pins go-sqlitestore v0.1.2
+   ~~dedicated sync commit or revert; decide before a blind sweep lands it. (owner~~
+   ~~or cqrs session, High, 15min)~~
+3. ~~**Corpus policy for docs/status/** — standing corpus (add an index/README)~~ done — decided 2026-12-09 — standing corpus (AGENTS.md docs-set)
+   ~~or rare one-offs; three reports exist. (owner, Med, 5min)~~
+4. **Add a mutation-verified BuildFlow regression test**: updateSingleModule **→ routed to TODO_LIST row 1 (repo: BuildFlow)**
    NEVER strips a `toolchain` directive on a pinned module — turns the
    docstring fix into an enforced contract. (High, 30min)
-5. **Encode the `go get go@minor` trap in the go-ecosystem-upgrade skill** (it
-   teaches `go mod edit` but never states WHY minor-form go@ is forbidden).
-   (High fleet value, 10min)
-6. **Same trap note into the go-release skill's pre-tag checklist** with a
-   pointer to the incident. (Med, 5min)
-7. **Split BuildFlow tools/gomod/update_1.go** — it sits at exactly 350/350
+5. ~~**Encode the `go get go@minor` trap in the go-ecosystem-upgrade skill** (it~~ done at `6119883`
+   ~~teaches `go mod edit` but never states WHY minor-form go@ is forbidden).~~
+   ~~(High fleet value, 10min)~~
+6. ~~**Same trap note into the go-release skill's pre-tag checklist** with a~~ done at `228c78a`
+   ~~pointer to the incident. (Med, 5min)~~
+7. **Split BuildFlow tools/gomod/update_1.go** — it sits at exactly 350/350 **→ routed to TODO_LIST row 4 (repo: BuildFlow; verified still 350/350 2026-12-09)**
    after my comment; next addition trips the audit. (Med, 20min)
-8. **pma race hardening** — file/fix in projects-management-automation: the
-   mid-hook sweep produced a conflict a naive agent would have committed. At
-   minimum document the protocol (§e-3). (owner, Med)
-9. **Fleet toolchain-pin audit**: `rg '^toolchain'` across ~/projects go.mods;
-   any repo with a pin is one naive `go get go@minor` away from the same
-   silent strip. Pair with item 5 education. (Med, 20min)
-10. **System Go → 1.27.4** once nixpkgs carries it; then drop the AGENTS.md
-    environmental govulncheck note and re-verify the finding disappears.
-    (owner, Med)
-11. **Watch dependabot weekly runs** confirm v0.1.2 PRs for long-tail consumers
+8. ~~**pma race hardening** — file/fix in projects-management-automation: the~~ done — minimum met 2026-12-09 — race protocol in the buildflow skill (8c42ef1); pma-side hardening not pursued here
+   ~~mid-hook sweep produced a conflict a naive agent would have committed. At~~
+   ~~minimum document the protocol (§e-3). (owner, Med)~~
+9. ~~**Fleet toolchain-pin audit**: `rg '^toolchain'` across ~/projects go.mods;~~ done — 2026-12-09 — fleet sweep: 5 pins (ChastityAPI, audiblesync, go-sqlitestore, google-domain-detector, touchbase); mitigations: skill trap notes + check_scripts pattern
+   ~~any repo with a pin is one naive `go get go@minor` away from the same~~
+   ~~silent strip. Pair with item 5 education. (Med, 20min)~~
+10. ~~**System Go → 1.27.4** once nixpkgs carries it; then drop the AGENTS.md~~ done — (by 2026-12-09) — go1.27.4 live, govulncheck clean; AGENTS.md quirk note updated
+    ~~environmental govulncheck note and re-verify the finding disappears.~~
+    ~~(owner, Med)~~
+11. **Watch dependabot weekly runs** confirm v0.1.2 PRs for long-tail consumers **→ routed to TODO_LIST row 3**
     (Standup-Killer, crush-daily, InboxClean, bank-sync, crm, webphone,
     Zlota44, Kernovia, timesheets, pbx-lens, journal, plugmarket,
     browser-history, the cqrs-htmx family...). (Low, 0min — calendar)
-12. **Identify the second api_surface.txt insertion** from my cqrs commit (one
-    `git show 300166758 -- docs/api_surface.txt` away). (Low, 2min)
-13. **Run the full go-cqrs-lite systemtest/integration suites on v0.1.2** to
-    close §b-2 on the spirit, not the letter. (Med, ~30min)
-14. **README badge render check** on GitHub (URL untested against actual
-    render). (Low, 2min)
-15. **Consider `check_scripts` dogfood in this repo**: register the
-    tagged-go.mod pin check as a BuildFlow check script — exercises their new
-    #103 capability with a real need. (Med, 15min)
-16. **CI beyond dependabot** (ROADMAP Theme 2): a workflow running the
+12. ~~**Identify the second api_surface.txt insertion** from my cqrs commit (one~~ done — identified 2026-12-09 — systemscenario/v4 ReceivedIDs (git show 300166758 -- docs/api_surface.txt)
+    ~~`git show 300166758 -- docs/api_surface.txt` away). (Low, 2min)~~
+13. ~~**Run the full go-cqrs-lite systemtest/integration suites on v0.1.2** to~~ **NOT-DO — NOT-DO (superseded) — -race green 2026-12-09 across storage/v4 + stack/sqlite/v4 + dbstore; deep suites belong to go-cqrs-lite's own gate.**
+    ~~close §b-2 on the spirit, not the letter. (Med, ~30min)~~
+14. ~~**README badge render check** on GitHub (URL untested against actual~~ done — verified 2026-12-09 — shields SVG renders release v0.1.2
+    ~~render). (Low, 2min)~~
+15. ~~**Consider `check_scripts` dogfood in this repo**: register the~~ done — 2026-12-09 — check-script-toolchain-pin registered (.buildflow.yml + scripts/check-toolchain-pin.sh), all three branches tested; stronger than proposed: working-tree check catches strips between releases
+    ~~tagged-go.mod pin check as a BuildFlow check script — exercises their new~~
+    ~~#103 capability with a real need. (Med, 15min)~~
+16. **CI beyond dependabot** (ROADMAP Theme 2): a workflow running the **→ routed to ROADMAP Theme 2**
     buildflow gate (or at minimum `go test -race` + lint) — more attractive now
     that releases and a badge exist. (Med, 30-60min)
-17. **docs-gates citation accuracy**: propose/extend a gate mode that re-verifies
+17. **docs-gates citation accuracy**: propose/extend a gate mode that re-verifies **→ routed to ROADMAP (repo: docs-gates)**
     `file:line` targets exist (existence ≠ accuracy — the gap this session
     closed manually). (Med, upstream work)
-18. **FEATURES.md symbol-anchored citations** decision (see §e-5). (Low-Med)
-19. **pma per-repo cadence mystery**: it committed BuildFlow at 18:15 but had
-    not committed this repo's 17:22-18:1x changes by 18:19 despite on-change +
-    60s debounce (its buildgate DID run here at 17:34). One look at pma's state
-    would explain the latency class. (Low, 10min, owner insight)
-20. **AGENTS.md govulncheck quirk note** — reword after item 10 lands (fold
-    into it).
-21. **Verify BuildFlow 9b8ea1060's vendorHash.nix ride-along** is consistent
-    (flake build green) — their session owns it, but my files shared the
-    commit. (Low, 10min)
-22. **BuildFlow `buildflow update` docstring truth-pass**: the same stale-
-    comment class may exist in other gomod files (grep `go@` across
-    tools/gomod comments). (Low, 15min)
-23. **go-cqrs-lite OTHER-module v0.1.1 sweep**: after dependabot or the cqrs
-    session's next sync, confirm zero `go-sqlitestore v0.1.1` references fleet-
-    wide (`rg --no-ignore-vcs`), including ci-siblings mirrors. (Low)
-24. **CHANGELOG hygiene**: today's docs follow-up (5745f56) has no [Unreleased]
-    entry — decide whether doc-only commits get entries or wait for v0.1.3.
-    (Low, owner preference)
-25. **Shields badge + Release section cross-doc**: document the
-    include_prereleases choice in AGENTS.md Release notes so the next releaser
-    keeps badge and convention in sync. (Low, 5min)
-26. **Sandbox protocol note**: keep a /tmp scratch convention (cp -a, isolated
-    XDG_CACHE_HOME, BUILDFLOW_NO_RESULT_CACHE=1) — it worked well; write it
-    down where the next strip-repro finds it (AGENTS.md quirks or the skill).
-    (Low, 5min)
-27. **pma exclude-paths review**: .Trash-1000, .corpus-pins, ci-siblings,
-    .bf-jscpd-worktree polluted consumer enumeration; consider pma/buildflow
-    config excludes for hidden workspaces. (Low, owner)
-28. **go-sqlitestore LICENSE README pointer** if item 1 keeps proprietary: one
+18. ~~**FEATURES.md symbol-anchored citations** decision (see §e-5). (Low-Med)~~ done — resolved 2026-12-09 by decision — periodic re-verify chosen; all 19 citations re-verified; symbol-anchored migration parked
+19. ~~**pma per-repo cadence mystery**: it committed BuildFlow at 18:15 but had~~ **Won't implement — owner-insight item, lives in projects-management-automation.**
+    ~~not committed this repo's 17:22-18:1x changes by 18:19 despite on-change +~~
+    ~~60s debounce (its buildgate DID run here at 17:34). One look at pma's state~~
+    ~~would explain the latency class. (Low, 10min, owner insight)~~
+20. ~~**AGENTS.md govulncheck quirk note** — reword after item 10 lands (fold~~ done — 2026-12-09 — AGENTS.md quirk note rewritten (finding cleared with system go1.27.4)
+    ~~into it).~~
+21. ~~**Verify BuildFlow 9b8ea1060's vendorHash.nix ride-along** is consistent~~ done — verified 2026-12-09 — vendorHash.nix re-pin present in BuildFlow 9b8ea1060; HEAD 34c4cb6 carries 10+ later commits from their own session/gate
+    ~~(flake build green) — their session owns it, but my files shared the~~
+    ~~commit. (Low, 10min)~~
+22. ~~**BuildFlow `buildflow update` docstring truth-pass**: the same stale-~~ done — (BuildFlow 9b8ea1060, verified 2026-12-09) — update.go:38-39 + update_1.go:238-240 carry the trap; no stale legacy flow remains
+    ~~comment class may exist in other gomod files (grep `go@` across~~
+    ~~tools/gomod comments). (Low, 15min)~~
+23. ~~**go-cqrs-lite OTHER-module v0.1.1 sweep**: after dependabot or the cqrs~~ done — 2026-12-09 — stragglers found (bank-sync, games/SEC); folded into TODO_LIST row 3
+    ~~session's next sync, confirm zero `go-sqlitestore v0.1.1` references fleet-~~
+    ~~wide (`rg --no-ignore-vcs`), including ci-siblings mirrors. (Low)~~
+24. ~~**CHANGELOG hygiene**: today's docs follow-up (5745f56) has no [Unreleased]~~ done — decided 2026-12-09 — user-facing changes accrue under [Unreleased], doc-only commits get no entry (AGENTS.md docs-set)
+    ~~entry — decide whether doc-only commits get entries or wait for v0.1.3.~~
+    ~~(Low, owner preference)~~
+25. ~~**Shields badge + Release section cross-doc**: document the~~ done — 2026-12-09 — AGENTS.md Release section documents include_prereleases
+    ~~include_prereleases choice in AGENTS.md Release notes so the next releaser~~
+    ~~keeps badge and convention in sync. (Low, 5min)~~
+26. ~~**Sandbox protocol note**: keep a /tmp scratch convention (cp -a, isolated~~ done — 2026-12-09 — AGENTS.md repo quirks carries the /tmp + BUILDFLOW_NO_RESULT_CACHE protocol
+    ~~XDG_CACHE_HOME, BUILDFLOW_NO_RESULT_CACHE=1) — it worked well; write it~~
+    ~~down where the next strip-repro finds it (AGENTS.md quirks or the skill).~~
+    ~~(Low, 5min)~~
+27. ~~**pma exclude-paths review**: .Trash-1000, .corpus-pins, ci-siblings,~~ **Won't implement — pma-repo config work (owner).**
+    ~~.bf-jscpd-worktree polluted consumer enumeration; consider pma/buildflow~~
+    ~~config excludes for hidden workspaces. (Low, owner)~~
+28. **go-sqlitestore LICENSE README pointer** if item 1 keeps proprietary: one **→ routed to TODO_LIST row 2 (rides the LICENSE decision)**
     line "pkg.go.dev cannot render docs under this license; use local godoc /
     README". (Low, 2min)
-29. **Prior report's §f-11** (old open questions fold-in) — items 2/3 above
-    now carry them; close formally in the next docs pass. (Low)
-30. **Race test on consumers** (`-race` on dbstore + storage/v4) to fully meet
-    the upgrade skill's gate. (Low, 10min)
-31. **Consider a "why pinned" comment in go.mod-adjacent docs** — the pin's
-    rationale (GO-2026-6859) lives in CHANGELOG/SECURITY; a pointer near the
-    toolchain line's guardians (AGENTS.md) already exists — verify sufficiency
-    next release. (Low)
-32. **BuildFlow hook UX**: pre-commit hook prints the fix command but the fix
+29. ~~**Prior report's §f-11** (old open questions fold-in) — items 2/3 above~~ done — closed 2026-12-09 — corpus decided (standing corpus); demand polling stays dormant (ROADMAP demand-gated notes)
+    ~~now carry them; close formally in the next docs pass. (Low)~~
+30. ~~**Race test on consumers** (`-race` on dbstore + storage/v4) to fully meet~~ done — 2026-12-09 — dbstore (31.9s), storage/v4 (all packages), stack/sqlite/v4 all green under -race -count=1
+    ~~the upgrade skill's gate. (Low, 10min)~~
+31. ~~**Consider a "why pinned" comment in go.mod-adjacent docs** — the pin's~~ done — verified 2026-12-09 — rationale lives in AGENTS.md Release + quirks, SECURITY.md, and the guard script header
+    ~~rationale (GO-2026-6859) lives in CHANGELOG/SECURITY; a pointer near the~~
+    ~~toolchain line's guardians (AGENTS.md) already exists — verify sufficiency~~
+    ~~next release. (Low)~~
+32. **BuildFlow hook UX**: pre-commit hook prints the fix command but the fix **→ routed to TODO_LIST row 5 (repo: BuildFlow, verify-then-file; source grep inconclusive 2026-12-09)**
     requires module-dir context (my §d-8) — file a small UX issue/fix
     (relative-path hint). (Low, verify-then-file)
-33. **Update the buildflow skill's daemon anti-pattern** with the race protocol
-    from §e-3 (one paragraph). (Low, 10min)
-34. **This report's own §f harvest check**: TODO_LIST already carries rows 1-4
-    (the actionable top); confirm next docs pass that nothing else here
-    deserved a row. (Low, 5min)
-35. **Fleet-facing one-pager on toolchain pins** (when to pin go vs toolchain,
-    who strips them) — the go-ecosystem-upgrade skill has most of it; a short
-    cross-referenced section would finish it. (Low-Med, owner taste)
+33. ~~**Update the buildflow skill's daemon anti-pattern** with the race protocol~~ done — 2026-12-09 — buildflow skill daemon anti-patterns carry the race protocol (8c42ef1)
+    ~~from §e-3 (one paragraph). (Low, 10min)~~
+34. ~~**This report's own §f harvest check**: TODO_LIST already carries rows 1-4~~ done — 2026-12-09 (this pass) — TODO_LIST re-derived: rows 1-4 reviewed, rows 1/4/5 added, done rows resolved
+    ~~(the actionable top); confirm next docs pass that nothing else here~~
+    ~~deserved a row. (Low, 5min)~~
+35. ~~**Fleet-facing one-pager on toolchain pins** (when to pin go vs toolchain,~~ **NOT-DO — NOT-DO — the skill notes (items 5/6 + buildflow skill) carry the content; a standalone page duplicates them.**
+    ~~who strips them) — the go-ecosystem-upgrade skill has most of it; a short~~
+    ~~cross-referenced section would finish it. (Low-Med, owner taste)~~
 
 ## §g QUESTIONS (cannot be resolved from the repo)
 
