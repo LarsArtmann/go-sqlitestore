@@ -83,38 +83,38 @@
 14. Verify check_scripts steps run in pre-commit build mode (does the hook gate the pin too? one dry-run answers it).
 15. Fleet one-pager on toolchain pins — now with the REAL mechanism story (normalize policy vs remediation pins); owner-taste item, upgraded from 18:49 §f-35's NOT-DO because the mechanism changed.
 16. Re-check the 18:49 report's BuildFlow-adjacent verdicts after BuildFlow HEAD moves (their session is active on top of 34c4cb6). **→ routed to TODO_LIST row 8**
-17. Rebuild/reinstall buildflow binary when the concurrent session settles (silences the preflight advisory and any checkpoint-flush timeouts).
-18. VACUUM `/home/lars/.local/state/buildflow/buildflow.db` (1.30 GB) during a buildflow-quiet window.
+17. Rebuild/reinstall buildflow binary when the concurrent session settles (silences the preflight advisory and any checkpoint-flush timeouts). **→ routed to TODO_LIST row 9**
+18. VACUUM `/home/lars/.local/state/buildflow/buildflow.db` (1.30 GB) during a buildflow-quiet window. **→ routed to TODO_LIST row 10**
 19. LICENSE decision (owner) — TODO row 2; the README pointer rides it.
 20. BuildFlow: split `tools/gomod/update_1.go` (TODO row 4).
 21. BuildFlow: hook-UX relative-path hint (TODO row 5; verify-then-file).
 22. BuildFlow: the updateSingleModule/normalize pin-survival mutation tests (TODO row 1, broadened).
 23. Dependabot watch: bank-sync + games/SEC pick up v0.1.2 (TODO row 3).
 24. Decide whether the guard's `required` floor should track SECURITY.md mechanically (a second check_script comparing the two? probably overkill — document instead).
-25. Confirm the standing-corpus decision with the owner (I made it by adoption; reversible — AGENTS.md docs-set says why).
+25. Confirm the standing-corpus decision with the owner (I made it by adoption; reversible — AGENTS.md docs-set says why). **→ routed to TODO_LIST row 11**
 26. README refresh (now the oldest living doc at 408h) — light pass, keep the compile-checked example intact.
 27. CONTRIBUTING.md: mention the check-script guard in the commands list.
 28. CHANGELOG: fold [Unreleased] into v0.1.3 when it ships; release ritual = go-release §5.2 tagged-tree pin assertion.
-29. Timing-regression noise (preflight-doctor/go-fix/test-compile +65-485%) — run `buildflow timings --regressions` once, decide accept-vs-investigate.
+29. Timing-regression noise (preflight-doctor/go-fix/test-compile +65-485%) — run `buildflow timings --regressions` once, decide accept-vs-investigate. **→ routed to TODO_LIST row 12**
 30. `buildflow doctor` after any binary rebuild (19 checks; closes the advisory cleanly).
-31. Explore `tool_options` mechanics for a future `strip_toolchain` knob (BuildFlow dev task — only if the issue lands that way).
+31. Explore `tool_options` mechanics for a future `strip_toolchain` knob (BuildFlow dev task — only if the issue lands that way). **→ routed to ROADMAP Theme 2 (strip_toolchain knob)**
 32. docs-gates: citation-accuracy gate idea (ROADMAP row exists now; upstream proposal when the repo's session is quiet).
 33. docs-gates: fix the plan message "directives already canonical" that can precede a strip (cosmetic; fold into the BuildFlow/gvac issue thread).
 34. CI beyond dependabot (ROADMAP Theme 2) — more attractive now that a mechanical guard exists to run in it.
 35. pma: excludes review (18:49 §f-27, owner) — the ci-siblings/hidden-workspace noise polluted today's fleet sweep too.
-36. pma: cadence mystery (18:49 §f-19, owner insight).
+36. pma: cadence mystery (18:49 §f-19, owner insight). **→ routed to TODO_LIST row 13**
 37. pma race hardening (18:49 §f-8 beyond the documented minimum).
 38. Consider a `check_scripts` ledger doc (which repos carry which guards) — fleet-facing, maybe just the SKILLS buildflow skill's table.
 39. Re-verify the "no stale legacy flow" gomod-docstring claim against BuildFlow HEAD after their session lands (§f-22 verdict cites 9b8ea1060 + today's grep at 34c4cb6).
 40. Sanitize the 2026-11-22 reports' remaining unstruck narrative claims ONLY if a future gate flags them (annotate gate is green; leave history alone otherwise).
-41. Verify the archived report is truly inert to audit-all (it replayed "3 report(s)" post-archive — confirm archived files are excluded, not counted; one battery run with -v settles it).
+41. ~~Verify the archived report is truly inert to audit-all (it replayed "3 report(s)" post-archive — confirm archived files are excluded, not counted; one battery run with -v settles it).~~ done — 2026-12-09 — verified: audit-all replays 4 report(s) but every finding names the 15-09 report; the archived file contributes zero unharvested items
 42. Decide skip-step hygiene: `buildflow config lint` (ZC10) flags dead skip_steps entries — run it after item 1 so the skip can't rot when BuildFlow grows a real knob.
-43. Ask whether SKILLS should push its 6 local commits (flagged in §b-4).
+43. Ask whether SKILLS should push its 6 local commits (flagged in §b-4). **→ routed to TODO_LIST row 14**
 44. Re-point any stale arrows if TODO_LIST rows are ever renumbered (routing gate catches it, but the 2026-11-20 lesson says grep first).
 45. FEATURES.md: consider recording the guard as a feature row (it IS user-facing behavior now — scripts/ + step).
-46. doc.go/README sync check after any future description change (house rule; nothing drifted today).
+46. doc.go/README sync check after any future description change (house rule; nothing drifted today). **→ routed to TODO_LIST row 15**
 47. Keep `.buildflow.yml` minimal — when BuildFlow grows a pin knob, the skip_step goes away; `config lint --fix` will shrink the file.
-48. Read govulncheck's future "+N more" renderings in full (the 2026-11-17 §e-6 discipline; today's count was zero).
+48. Read govulncheck's future "+N more" renderings in full (the 2026-11-17 §e-6 discipline; today's count was zero). **→ routed to TODO_LIST row 16**
 49. Backfill AGENTS.md's Release section with the correction from item 2 so release-time and standing guards read as ONE protocol.
 50. Ship v0.1.3 (guard + pin restore + doc set) when items 1-5 are green — tagged tree must contain the pin (go-release §5.2), and the release-prep commit gets the `git diff --cached -- go.mod` review per AGENTS.md.
 
