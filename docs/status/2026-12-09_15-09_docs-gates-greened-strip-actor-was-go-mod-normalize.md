@@ -110,7 +110,7 @@
 41. ~~Verify the archived report is truly inert to audit-all (it replayed "3 report(s)" post-archive — confirm archived files are excluded, not counted; one battery run with -v settles it).~~ done — 2026-12-09 — verified: audit-all replays 4 report(s) but every finding names the 15-09 report; the archived file contributes zero unharvested items
 42. Decide skip-step hygiene: `buildflow config lint` (ZC10) flags dead skip_steps entries — run it after item 1 so the skip can't rot when BuildFlow grows a real knob.
 43. Ask whether SKILLS should push its 6 local commits (flagged in §b-4). **→ routed to TODO_LIST row 14**
-44. Re-point any stale arrows if TODO_LIST rows are ever renumbered (routing gate catches it, but the 2026-11-20 lesson says grep first).
+44. Re-point any stale arrows if TODO_LIST rows are ever renumbered (routing gate catches it, but the 2026-11-20 lesson says grep first). **→ routed to TODO_LIST row 17**
 45. FEATURES.md: consider recording the guard as a feature row (it IS user-facing behavior now — scripts/ + step).
 46. doc.go/README sync check after any future description change (house rule; nothing drifted today). **→ routed to TODO_LIST row 15**
 47. Keep `.buildflow.yml` minimal — when BuildFlow grows a pin knob, the skip_step goes away; `config lint --fix` will shrink the file.
