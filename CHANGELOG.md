@@ -12,13 +12,20 @@ Release dates match the git tag dates (`git for-each-ref refs/tags`).
 - `toolchain-pin` guard: a buildflow `check_scripts` step
   (`check-script-toolchain-pin`) fails the gate when go.mod loses its
   `toolchain` directive or drops below go1.27.4 (GO-2026-6859 remediation),
-  so out-of-band strips trip the build instead of rotting silently.
+  so strips trip the build instead of rotting silently.
+- `skip_steps: [go-mod-normalize]` in `.buildflow.yml`: the buildflow
+  normalize step strips deliberate `toolchain` directives
+  (`StripToolchain: true` in BuildFlow tools/gomod/module_2.go:180, proven
+  by repro 2026-12-09), so it is skipped until a per-repo opt-out exists
+  upstream.
 
 ### Fixed
 
-- `toolchain go1.27.4` restored after being stripped silently from the
-  working tree by commit 0bf2914 (2026-11-22) — the pin is the consumer
-  remediation for GO-2026-6859; the released v0.1.2 tag was never affected.
+- `toolchain go1.27.4` restored after `go-mod-normalize --fix` stripped it
+  silently from the working tree (committed as 0bf2914, 2026-11-22; actor
+  proven by repro 2026-12-09 — the earlier out-of-band-`go get` attribution
+  is disproven) — the pin is the consumer remediation for GO-2026-6859; the
+  released v0.1.2 tag was never affected.
 
 ## [0.1.2] - 2026-11-22
 
