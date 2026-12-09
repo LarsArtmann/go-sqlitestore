@@ -1,6 +1,14 @@
 # Minimal project-owned BuildFlow config: everything else stays
-# provider-auto-detected. This file exists ONLY to register the repo's
-# standing check scripts (BuildFlow#103).
+# provider-auto-detected. This file registers the repo's standing check
+# scripts (BuildFlow#103) and skips the one step that strips deliberate
+# toolchain pins.
+# skip go-mod-normalize: its canonicalizer removes `toolchain` directives
+# (StripToolchain: true in BuildFlow tools/gomod/module_2.go:180), which
+# would delete our deliberate go1.27.4 pin — the GO-2026-6859 remediation.
+# Root cause proven 2026-12-09; see
+# docs/status/2026-12-09_15-09_docs-gates-greened-strip-actor-was-go-mod-normalize.md
+skip_steps:
+  - go-mod-normalize
 check_scripts:
   - name: toolchain-pin
     command: scripts/check-toolchain-pin.sh
