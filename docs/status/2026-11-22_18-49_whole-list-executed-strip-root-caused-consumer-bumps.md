@@ -283,3 +283,15 @@ future), and anything inside concurrent sessions' uncommitted trees.
   ripple + their session's work, uncommitted.
 - pma: alive; expected to sweep this report + the TODO_LIST row within its
   cycle (left uncommitted deliberately per the harness contract).
+
+## Correction 2026-12-09
+
+This report's §a-3 attribution ("an out-of-band `go get`-class command" as
+the toolchain-pin strip actor) is DISPROVEN. Root cause proven by repro:
+BuildFlow's `go-mod-normalize --fix` step strips deliberate `toolchain`
+directives (`StripToolchain: true` in BuildFlow tools/gomod/module_2.go:180,
+since 87391c9a3, 2026-10-09; the gvac `CanonicalizeGoMod` regex removes any
+`^toolchain` line). The exoneration runs in §b never hit the repair path
+with a pin present. Defense landed: `.buildflow.yml`
+`skip_steps: [go-mod-normalize]` + `scripts/check-toolchain-pin.sh`; full
+evidence chain in `docs/status/2026-12-09_15-09_docs-gates-greened-strip-actor-was-go-mod-normalize.md`.
