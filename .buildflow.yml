@@ -1,0 +1,6 @@
+# Minimal project-owned BuildFlow config: everything else stays
+# provider-auto-detected. This file exists ONLY to register the repo's
+# standing check scripts (BuildFlow#103).
+check_scripts:
+  - name: toolchain-pin
+    command: scripts/check-toolchain-pin.sh
