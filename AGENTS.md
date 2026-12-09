@@ -187,13 +187,12 @@ TAGGED tree (`git show <tag>:go.mod` contains the pin), never the working
 tree. Guard the tag+push behind an assertion chain if go.mod is the headline.
 
 Standing pin guard (2026-12-09): the strip happened AGAIN in 0bf2914
-(2026-11-22) and lived 17 days; release-time checks miss strips between
-releases. `check-script-toolchain-pin` fails the gate when go.mod loses
-the pin or drops below go1.27.4. Actor PROVEN (repro 2026-12-09):
-`go-mod-normalize --fix` strips deliberate `toolchain` pins
-(`StripToolchain: true`, BuildFlow module_2.go:180, since 87391c9a3) —
-the 2026-11-22 "out-of-band go get" attribution is disproven. Defense:
-`.buildflow.yml` skip_steps + this guard.
+(2026-11-22) and lived 17 days; `check-script-toolchain-pin` fails the
+gate when go.mod loses the pin or drops below go1.27.4. Actor PROVEN
+(repro 2026-12-09): `go-mod-normalize --fix` strips deliberate `toolchain`
+pins (`StripToolchain: true`, BuildFlow module_2.go:180, since 87391c9a3)
+— not an out-of-band `go get`; defense: `.buildflow.yml` skip_steps +
+this guard.
 
 ## Repo quirks
 
