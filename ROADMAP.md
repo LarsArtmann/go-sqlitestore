@@ -36,6 +36,11 @@ Raw ideas:
   that re-verifies `file:line` citations resolve to their claimed target
   (existence ≠ accuracy — FEATURES.md citations were re-pinned by hand
   2026-11-22 and re-verified 2026-12-09).
+- **`strip_toolchain` tool option upstream (repo: BuildFlow)**: per-repo
+  opt-out so `go-mod-normalize` stops deleting deliberate `toolchain` pins;
+  explore the `tool_options`/`respect_patch_floor` config mechanics. Only
+  worth building if the upstream issue lands — until then the
+  `.buildflow.yml` skip + the pin guard hold this repo.
 
 ## Open questions
 
